@@ -1,0 +1,145 @@
+.glow-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  user-select: none;
+  text-decoration: none;
+}
+
+/* Base button content alignment */
+.glow-btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.glow-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer Glow Shadow overlay */
+.glow-btn-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Sizes */
+.glow-btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: var(--text-xs);
+}
+
+.glow-btn-md {
+  padding: 0.75rem 1.5rem;
+  font-size: var(--text-sm);
+}
+
+.glow-btn-lg {
+  padding: 1rem 2rem;
+  font-size: var(--text-md);
+}
+
+/* --- Primary Variant (Gradient & Neon Glow) --- */
+.glow-btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-violet) 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+.glow-btn-primary:hover {
+  transform: translateY(-2px);
+  background-position: right center;
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+}
+
+.glow-btn-primary:hover .glow-btn-glow {
+  opacity: 0.5;
+}
+
+.glow-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* --- Secondary Variant (Glassmorphic) --- */
+.glow-btn-secondary {
+  background: var(--glass-bg-heavy);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+.glow-btn-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.glow-btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* --- Outline Variant (Neon Border) --- */
+.glow-btn-outline {
+  background: transparent;
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+
+.glow-btn-outline:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+  color: #ffffff;
+}
+
+.glow-btn-outline:active {
+  transform: translateY(0);
+}
+
+/* --- Ghost Variant --- */
+.glow-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.glow-btn-ghost:hover {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+}
+
+/* --- Disabled State --- */
+.glow-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.glow-btn:disabled .glow-btn-glow {
+  opacity: 0 !important;
+}

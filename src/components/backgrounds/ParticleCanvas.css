@@ -1,0 +1,20 @@
+/**
+ * ParticleCanvas.css
+ *
+ * Positions the particle canvas as a fixed full-viewport backdrop.
+ * pointer-events: none ensures it never blocks UI interactions.
+ */
+
+.particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+
+  /* Prevent any scrollbar contribution */
+  display: block;
+  overflow: hidden;
+}

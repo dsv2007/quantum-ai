@@ -1,0 +1,166 @@
+/**
+ * NeuralGrid.css
+ *
+ * Styles for the floating tech-element overlay.
+ * All elements drift via the `float-random` keyframe and optionally
+ * rotate via `slow-spin`. Shapes are achieved with clip-path, border-radius,
+ * and CSS transforms.
+ */
+
+/* ───────────────────── container ─────────────────────────────────── */
+
+.neural-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ───────────────────── base element ──────────────────────────────── */
+
+.neural-grid__element {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Start invisible, the animation fill-mode handles fade-in */
+  animation-name: float-random;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+
+  /* Shared text styling for glyph elements */
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: rgba(0, 212, 255, 0.5);            /* electric blue at low opacity */
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+
+  will-change: transform;
+}
+
+/* ───────────────────── shape variants ────────────────────────────── */
+
+/* Hexagon – achieved with a six-sided clip-path */
+.neural-grid__element--hexagon {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.12),
+    rgba(124, 58, 237, 0.08)
+  );
+  clip-path: polygon(
+    50% 0%,
+    100% 25%,
+    100% 75%,
+    50% 100%,
+    0% 75%,
+    0% 25%
+  );
+  border: none;
+}
+
+/* Circle */
+.neural-grid__element--circle {
+  border-radius: 50%;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(0, 212, 255, 0.08),
+    transparent 70%
+  );
+}
+
+/* Diamond – a square rotated 45° (rotation set inline) */
+.neural-grid__element--diamond {
+  border: 1px solid rgba(168, 85, 247, 0.12);
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.06),
+    rgba(6, 255, 165, 0.04)
+  );
+}
+
+/* Plus sign */
+.neural-grid__element--plus {
+  color: rgba(6, 255, 165, 0.45);
+  font-weight: 300;
+}
+
+/* Bracket pair */
+.neural-grid__element--bracket {
+  color: rgba(168, 85, 247, 0.4);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+}
+
+/* Code / math text snippets */
+.neural-grid__element--text {
+  color: rgba(0, 212, 255, 0.45);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ───────────────────── spin modifier ─────────────────────────────── */
+
+.neural-grid__element--spin {
+  animation-name: float-random, slow-spin;
+  animation-timing-function: ease-in-out, linear;
+  animation-iteration-count: infinite, infinite;
+  /* duration & delay for float-random are set inline;
+     slow-spin gets a fixed long duration */
+  animation-duration: inherit, 60s;
+}
+
+/* ───────────────────── keyframes ─────────────────────────────────── */
+
+/**
+ * float-random
+ *
+ * A multi-stop loop that pushes the element along a gentle,
+ * roughly-figure-8 path so the motion feels organic.
+ */
+@keyframes float-random {
+  0% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(30px, -40px);
+  }
+  30% {
+    transform: translate(-20px, -70px);
+  }
+  45% {
+    transform: translate(-50px, -20px);
+  }
+  60% {
+    transform: translate(-25px, 35px);
+  }
+  75% {
+    transform: translate(20px, 55px);
+  }
+  90% {
+    transform: translate(40px, 20px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/**
+ * slow-spin
+ *
+ * A full 360° rotation over a long duration for subtle rotation.
+ */
+@keyframes slow-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
