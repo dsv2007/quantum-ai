@@ -55,9 +55,12 @@ const Dashboard = () => {
           <h2>Analytics Control Center</h2>
           <p>Deploy models, inspect SQL logs, and monitor sandbox GPU nodes.</p>
         </div>
-        <div className="welcome-actions">
+        <div className="welcome-actions" style={{ display: 'flex', gap: '1rem' }}>
           <GlowButton variant="primary" size="sm" href="/studio">
             Launch Data Studio
+          </GlowButton>
+          <GlowButton variant="secondary" size="sm" href="/resume">
+            🔬 Resume Analyzer
           </GlowButton>
         </div>
       </div>

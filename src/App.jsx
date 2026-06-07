@@ -14,6 +14,7 @@ import DataStudio from './pages/DataStudio';
 import ModelHub from './pages/ModelHub';
 import Reports from './pages/Reports';
 import Pricing from './pages/Pricing';
+import ResumeAnalyzer from './pages/ResumeAnalyzer';
 
 // Styles
 import './App.css';
@@ -119,6 +120,15 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Reports />
+                </ProtectedRoute>
+              } 
+            />
+
+            <Route 
+              path="/resume" 
+              element={
+                <ProtectedRoute>
+                  <ResumeAnalyzer />
                 </ProtectedRoute>
               } 
             />

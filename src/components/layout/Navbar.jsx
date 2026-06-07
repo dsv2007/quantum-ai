@@ -76,6 +76,9 @@ const Navbar = ({ isAuthenticated = false, onLogout }) => {
               <li>
                 <Link to="/reports" className={`nav-link ${isActive('/reports')}`}>Reports</Link>
               </li>
+              <li>
+                <Link to="/resume" className={`nav-link ${isActive('/resume')}`}>Resume Analyzer</Link>
+              </li>
             </>
           )}
           <li>
@@ -135,6 +138,9 @@ const Navbar = ({ isAuthenticated = false, onLogout }) => {
               </li>
               <li>
                 <Link to="/reports" className={`mobile-nav-link ${isActive('/reports')}`}>Reports</Link>
+              </li>
+              <li>
+                <Link to="/resume" className={`mobile-nav-link ${isActive('/resume')}`}>Resume Analyzer</Link>
               </li>
             </>
           )}
